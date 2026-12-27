@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Offcut DS</title>
+<meta name="claude:search" content="Concept, screen mock-ups and feasibility study for Offcut DS, an MPC-style sampler and beat-making app for the Nintendo DS by Synth Centric. Shows fifteen dual-screen pixel mock-ups in the ETCH house style, processor and memory budgets, a refined feature list, controls, roadmap and open decisions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4ec,#161615);--ink:light-dark(#101010,#efefe6);--mut:light-dark(#5c5c55,#a9a9a0);--line:light-dark(#bdbdb2,#43433f);--soft:light-dark(#e4e4da,#242422);--now:#f45423}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,68px) max(5vw,16px)}section>*,header>*{max-width:1200px;margin-inline:auto}
+section+section{border-top:1px solid var(--line)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 auto 14px;letter-spacing:-.015em}h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}section>p{margin-inline:auto;max-width:1200px}section>p>span{display:block;max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,5vw,72px);align-items:center}
+.ds{background:light-dark(#d5d5cb,#2c2c2a);border-radius:20px;padding:22px clamp(18px,8%,44px);position:relative}
+.ds canvas{display:block;width:100%;height:auto;border:5px solid #101010;border-radius:4px;background:#101010}
+.hinge{height:16px;margin:14px calc(-1*clamp(18px,8%,44px));background:light-dark(#bdbdb2,#191918)}
+canvas{touch-action:manipulation}#hb{cursor:pointer}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:11px 12px;color:inherit;text-decoration:none}nav a:hover{box-shadow:inset 0 -3px var(--now)}
+button{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}button[aria-pressed=true]{background:var(--now);color:#101010}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 28px;margin-top:28px}
+.shots canvas{display:block;width:100%;height:auto;border:1px solid var(--line)}.shots canvas+canvas{border-top:0}.shots h3{margin-top:12px}.shots p{font-size:15px;color:var(--mut);margin:0}
+.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 64px;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar i{display:block;height:20px;background:var(--ink)}.bar i.n{background:var(--now)}.bar b{text-align:end;font-variant-numeric:tabular-nums}.bar small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 56px;margin-top:26px}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:700}td:first-child{font-weight:500}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin-top:26px}.key b{display:block;font-size:34px;line-height:1.1}.key span{color:var(--mut);font-size:15px}
+ul,ol{margin:8px 0 0;padding-inline-start:20px}li{margin-bottom:7px}a{color:inherit}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px auto 6px;height:74px}
+.note{color:var(--mut);font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 60px}.bar div:nth-child(2){grid-row:2;grid-column:1/-1}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-weight:400}}
+</style></head><body>
+<header class="hero"><div>
+<h1>Offcut DS fits your DSi XL, SoundFonts included</h1>
+<p>It is an MPC-style sampler: load your own WAVs, chop them, play and sequence them, export a finished beat. It is now designed around the DSi XL, and still runs on an older DS with less sample time.</p>
+<p>Drums, chops, bass and an eight-voice SoundFont instrument can all play together on paper. SD card speed still needs measuring on your console before the design relies on it.</p>
+<div class="key"><div><b>42%</b><span>estimated processor load, everything playing</span></div><div><b>231 s</b><span>of samples loaded at once</span></div><div><b>104 of 128</b><span>instruments in a full-size SoundFont fit in 2 MB each</span></div><div><b>10 ms</b><span>average from button to speaker</span></div></div>
+<p class="note" style="margin-top:18px">Tap the tabs on the lower screen to move around. These are drawings: nothing has been built and there is no sound.</p>
+</div><div><div class="ds"><canvas id="ht" role="img" aria-label="Top screen mock-up"></canvas><div class="hinge"></div><canvas id="hb" role="img" aria-label="Touch screen mock-up"></canvas></div>
+<div class="row" style="margin-top:14px"><button id="pp" aria-pressed="true">Warm paper</button><button id="pw" aria-pressed="false">ETCH white</button><button id="pg">Next page</button></div></div></header>
+<nav aria-label="Sections"><a href="#screens">Screens</a><a href="#look">Look</a><a href="#feasibility">Feasibility</a><a href="#changes">What changed</a><a href="#scope">Features</a><a href="#playing">Playing it</a><a href="#roadmap">Roadmap</a><a href="#decide">Decisions</a></nav>
+
+<section id="screens"><h2>Fifteen screens, six tabs</h2><p><span>Every mock-up is drawn at the DS's real 256 × 192 pixels with ETCH's own two pixel fonts. As on ETCH, the top screen tells you what is happening and the lower one is for your hands. Tapping a tab again opens its next page.</span></p><div class="shots" id="shots"></div></section>
+
+<section id="look"><h2>ETCH's sibling, on different paper</h2>
+<div class="two"><div><h3>Kept from ETCH</h3><ul><li>Both pixel fonts, the header, the tab bar with its underline, and the caption-over-value readouts</li><li>Flat panels, hairlines, rounded corners by one or two pixels</li><li>Orange means “happening now” and nothing else: playhead, lit pad, record, selection</li><li>Black for the kick and accents, grey for other hits</li></ul></div>
+<div><h3>Different on purpose</h3><ul><li>Warm paper in place of white (your choice), so you can tell them apart at a glance</li><li>The waveform is the main picture, where ETCH shows its pattern</li><li>The title cuts its own name in two and drops the second half. A 4 × 4 pad block is the emblem</li><li>No seed codes, generation counters or evolving steps. Nothing changes unless you change it</li></ul></div></div>
+<div class="sw" role="img" aria-label="Palette swatches: paper, panel, grey, black, orange"><div style="background:#f7f7ef;border:1px solid var(--line)"></div><div style="background:#d6d6ce"></div><div style="background:#6b6b63"></div><div style="background:#101010"></div><div style="background:#f45423"></div></div>
+<p><span>I dropped two colours from the concept. The concept's orange (#e77432) sits so close to ETCH's orange (#f45423) that it would look like a mistake, so both share ETCH's. Record red competes with orange on a small screen, so recording is the largest orange block instead.</span></p></section>
+
+<section id="feasibility"><h2>Everything plays at once, with memory left over</h2>
+<div class="two"><div><h3>Processor load on a DSi XL</h3><div id="cpu"></div><p class="note" style="margin-top:10px">Flat out, with 16 filtered sounds as well as the instrument, it reaches about 50%. An older DS would need about 70% for the load shown, so there pads and instruments share 16 voices.</p></div>
+<div><h3>One project in the DSi XL’s 231 seconds</h3><div id="mem"></div><p class="note" style="margin-top:10px">Full quality, mono. Needs DSi mode, with the app started from the console’s own SD slot. From a flashcart, or on an older DS, the total is 47 seconds. Assumes 1.6 MB is kept back for the program (1.1 MB on DS).</p></div></div>
+<h3 style="margin-top:44px">What I tested</h3>
+<table class="stack"><thead><tr><th>Question</th><th>Result</th><th>What it means for the design</th></tr></thead><tbody id="tests"></tbody></table>
+<div class="two"><div><h3>Not proven yet</h3><ul><li><b>Card speed.</b> Recording a stereo mix needs a steady 128 KB a second and one long streamed loop needs 64. I found no reliable published figures for any flashcart or the DSi's slot.</li><li><b>Real hardware.</b> I found no record of ETCH DS running on a physical console, and this app inherits its sound engine. The processor figures here are calculations and emulator readings.</li><li><b>Microphone quality.</b> Homebrew examples record at 8 kHz in 12-bit. Higher rates are unconfirmed.</li><li><b>Feel.</b> No calculation shows whether buttons and stylus are fun to drum on.</li></ul></div>
+<div><h3>How far to trust the numbers</h3><ul><li>The sampler loops were compiled for the DS's processor and their cycles counted, with an allowance added for slow memory. DSi figures assume its faster processor but no faster memory.</li><li>The same method puts ETCH's drum code at 2.2% a voice; the emulator measured about 1.8%, so the estimate leans cautious.</li><li>Bass and effects use ETCH DS's own emulator measurements.</li><li>The chop-detection test used synthetic drum and electric-piano loops, not real records.</li></ul></div></div></section>
+
+<section id="changes"><h2>What I changed in the concept, and why</h2><table class="stack"><thead><tr><th>The concept said</th><th>Now</th><th>Why</th></tr></thead><tbody id="chg"></tbody></table></section>
+
+<section id="scope"><h2>Features, in the order they earn their place</h2><p><span>Version 1.0 is everything needed to make and export one whole beat on the handheld. The rest waits until that is solid.</span></p><div class="two" id="feat"></div></section>
+
+<section id="playing"><h2>Playing an MPC on a screen that feels one finger</h2><p><span>The DS screen registers one touch at a time and has no pressure you can drum with. These five ideas are the real difference between this and a shrunken phone sampler.</span></p>
+<div class="two" id="play"></div>
+<h3 style="margin-top:40px">Buttons</h3><p class="note" style="margin-inline:auto">The shared actions match ETCH, so your hands already know them. The concept used SELECT for record and L + R as shift, which clashed with every ETCH.</p>
+<table class="stack"><thead><tr><th>Press</th><th>Does</th><th>Same on ETCH?</th></tr></thead><tbody id="ctl"></tbody></table></section>
+
+<section id="roadmap"><h2>Six milestones in place of seventeen phases</h2><p><span>Each one ends in something you can judge by playing it on a real console.</span></p><table class="stack"><thead><tr><th>Milestone</th><th>Contains</th><th>Finished when</th></tr></thead><tbody id="road"></tbody></table></section>
+
+<section id="decide"><h2>Decisions</h2><ol id="dec"></ol>
+<h3 style="margin-top:36px">Sources</h3><p class="note" style="margin-inline:auto">ETCH DS repository: series spec 1.4, architecture notes, milestone 1 report; its 547 automated checks pass today. SoundFonts measured: FluidR3 GM and TimGM6mb. <a href="https://blocksds.github.io/docs/technical/filesystem">BlocksDS filesystem notes</a> (card access in DS and DSi mode), <a href="https://blocksds.skylyrac.net/docs/guides/dldi_arm7/">BlocksDS on card speed</a>, <a href="https://gamebrew.org/wiki/NitroTracker">NitroTracker</a> (earlier DS software that loads WAVs), <a href="https://splice.com/blog/copyright-originality-splice-sounds/">Splice on using its sounds</a>. These web sources were read as search extracts, not full pages.</p></section>
+
+<script src="screens.js"></script><script>{
+const $=i=>document.getElementById(i);
+const info={pads:['Pads','Sixteen pads, four banks. The top screen shows which part of the loop you just hit. Pads 1 to 8 are also on the buttons.'],fx:['Pads, page 2: punch effects','Hold an effect and steer it with the stylus. Let go and the beat returns in time.'],trim:['Chop tab: trim','Set start and end with close-ups of both, so loops join cleanly. Keep, cut out, silence, copy, reverse, louder and fades.'],chop:['Chop tab: chop','Cut by beats, equal parts, detected hits, or by hand: tap the waveform to cut, drag a marker to move it. Up to 64 slices, across four banks.'],assign:['Chop tab: assign','Drag a slice from the waveform onto any pad, or tap the slice and then the pad. FILL ALL places the rest in order.'],pitch:['Chop tab: pitch and time','Fit a sample to the song three ways. It tells you the pitch change and the memory cost first.'],kit:['Chop tab: make kit','The MPC’s “new program from slices”. It can also write a pattern that replays the loop.'],step:['Step','Eight lanes by sixteen steps, up to sixteen bars. The top screen shows the whole pattern and the selected step in detail.'],keys:['Keys','Play any pad as an instrument. Notes outside the scale are greyed out.'],bass:['Keys, page 2: bass','Twelve knobs on a bass voice built from ETCH’s ACID. TO PAD records it as a sample.'],inst:['Keys, page 3: instruments','Pick a sound from any SoundFont on the card. It shows the cost before loading, and SLIM loads only what you will play.'],mix:['Mix','Seven groups and a master, with mute and solo. REC on the master resamples whatever is playing.'],song:['Song','Queue patterns live or chain them into sections. Mutes are stored per section.'],files:['Song, page 2: files','Hear a sample before loading it, and see what each quality costs in seconds of memory.'],title:['Title','START opens a demo beat, ready to play over.']};
+$('shots').innerHTML=Object.keys(info).map(k=>`<article><canvas data-s="${k}" data-p="t" role="img" aria-label="${info[k][0]}, top screen"></canvas><canvas data-s="${k}" data-p="b" role="img" aria-label="${info[k][0]}, touch screen"></canvas><h3>${info[k][0]}</h3><p>${info[k][1]}</p></article>`).join('');
+let cur='pads';const first=['pads','chop','step','keys','mix','song'],second={trim:'chop',chop:'assign',assign:'pitch',pitch:'kit',kit:'trim',pads:'fx',fx:'pads',keys:'bass',bass:'inst',inst:'keys',song:'files',files:'song'};
+const hero=()=>{paint($('ht'),cur,'t');paint($('hb'),cur,'b');$('pg').hidden=!second[cur]};
+const all=()=>{hero();document.querySelectorAll('[data-s]').forEach(v=>paint(v,v.dataset.s,v.dataset.p))};
+$('hb').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*256,y=(e.clientY-r.top)/r.height*192;if(y<24){const n=first[Math.max(0,Math.min(5,Math.floor((x-6)/41)))];const own={trim:'chop',assign:'chop',pitch:'chop',kit:'chop',fx:'pads',bass:'keys',inst:'keys',files:'song'};cur=(own[cur]||cur)==n&&second[cur]?second[cur]:n;hero()}};
+$('pg').onclick=()=>{cur=second[cur]||cur;hero()};
+const stock=w=>{P=STOCK[w];$('pp').setAttribute('aria-pressed',w=='paper');$('pw').setAttribute('aria-pressed',w=='white');all()};
+$('pp').onclick=()=>stock('paper');$('pw').onclick=()=>stock('white');all();
+const bars=(id,a,max,u)=>$(id).innerHTML=a.map(([n,s,v,o])=>`<div class="bar"><div>${n}<small>${s}</small></div><div><i class="${o?'n':''}" style="width:${v/max*100}%"></i></div><b>${v}${u}</b></div>`).join('');
+bars('cpu',[['12 pad voices','6 of them filtered',15.8],['SoundFont instrument','8 voices, filtered',12.9],['Bass','scaled from ETCH DS',5.3],['Effects','drive, crush, delay, limiter',5.1],['Timing and envelopes','allowance',2.5],['Total','',41.6,1]],100,'%');
+bars('mem',[['Rhodes loop','8 bars at 86 BPM',22],['Second loop','8 bars at 90 BPM',21],['Drum kit','16 hits',9],['SoundFont Rhodes','slim load',30],['Resampled parts','',6],['Still free','',143,1]],231,' s');
+const tb=(id,h,a)=>$(id).innerHTML=a.map(r=>'<tr>'+r.map((v,i)=>`<td data-l="${h[i]}">${v}</td>`).join('')+'</tr>').join('');
+tb('tests',['Question','Result','Meaning'],[
+['How quickly does a hit sound?','10 ms on average (8 to 13) if buttons are read with every audio block. ETCH’s once-a-frame reading would give 18 ms (10 to 26).','Read buttons faster than ETCH does. The steadier timing matters as much as the speed.'],
+['Is the stylus precise enough to chop?','Across a 22-second loop one pixel is 91 ms, far too coarse. At 8× zoom it is 11 ms. Each of 16 slices is 15 pixels wide, enough to grab.','Touch places a cut roughly, snapping to the nearest hit helps, and the D-pad finishes it in 1 ms steps. With more than 16 slices the view shows 16 at a time.'],
+['Can one chop cut another without a click?','A 3 ms fade cuts click energy by 38 dB against a hard stop.','Every choke uses a 3 ms fade. HARD stays as an option.'],
+['How good is repitching?','Three semitones down, a 1 kHz tone has error 57 dB below it with smoothing and 25 dB without.','Smooth by default. The unsmoothed version is a free “GRIT” switch.'],
+['Can it find the hits by itself?','Drum breaks: 97% found when clean and 86% with heavy hiss, with no false cuts. Soft electric piano: 23 to 70% found depending on hiss, and most of the cuts it made were wrong.','HITS suits drums. Melodic loops default to GRID, which only needs the tempo.'],
+['Do SoundFonts fit?','I read two real General MIDI banks. In the 142 MB one, a typical instrument needs 0.4 MB, its Rhodes 1.9 MB and its grand piano 4.7 MB. In the 6 MB one, all 128 need under 0.6 MB.','Load one instrument, not the bank. SLIM keeps one loudness layer, notes C2 to C6, in mono.'],
+['Do the patterns fit?','Storing every possible step would take 8.1 MB, over half the DSi’s memory. A shared list of 16,384 events takes 128 KB.','Store only events. That is about 21 very busy 16-bar patterns, or many more ordinary ones.'],
+['How long is an import?','Converting an 8-bar stereo loop takes about 1.6 s of processing. Reading its 5.4 MB file will probably take longer.','Show progress and let playback continue. The wait depends on the card.'],
+['Can ETCH’s engine be reused?','All 547 automated checks of its sequencer, sound, saves and generator pass today.','Timing, swing, bass, effects and safe saving start from tested code.']]);
+tb('chg',['Concept','Now','Why'],[
+['60-second samples','Yes on DSi XL. Longer files can be browsed on the card and loaded in part','231 s leaves plenty of room; an older DS holds 47 s in total'],
+['12 to 16 voices on DSi','24: 16 for pads and 8 for instruments. 16 shared on DS','The processor allows it. When full, the oldest quiet sound stops first'],
+['Hardware or software mixing, to be decided','Software mixing','Resampling, effects, clean chokes and export all need the finished mix in one place'],
+['Sequencer on the main processor','On the second processor','ETCH already does this, so drawing and card access can’t disturb the beat'],
+['Five import qualities','Three: FULL, TWELVE and HALF','Easier to choose, and each shows its cost in seconds'],
+['Stream long loops from the card','Load to memory in 1.0; stream only if your cards prove fast enough','The design shouldn’t rest on an unmeasured speed'],
+['SF2 as an expansion feature','In 1.0, with two instrument tracks sharing 8 voices','I first put this off for file size, but on a DSi XL it fits. A SoundFont note costs about the same as a filtered pad'],
+['Full SF2 support','Key and loudness ranges, tuning, loops, volume envelope, filter and pan. Built-in vibrato, custom modulators and effect sends are ignored','Covers what most instruments need. The player is written for the DS, because the open-source one relies on maths the console has no hardware for'],
+['“Mute groups” for chokes','Called CHOKE','Mute already means silencing a track'],
+['64 mixer channels','Seven groups and a master','Fits one screen, and matches how you would export stems'],
+['DUST as both an import quality and a groove','Only the groove keeps the name','ETCH’s rule: every name is used once'],
+['Reverb, compressor, tape, vinyl, time-stretch while playing','Applied when you resample, after 1.0','Costly live, cheap when there is no deadline']]);
+$('feat').innerHTML=[['Version 1.0: make a whole beat',['64 pads with one-shot, gate, loop and reverse; pitch, envelope, filter, pan','Trim with close-ups of start and end; keep, cut out, silence, copy, reverse, louder, fades','Chop by beats, equal parts, hits or by hand, up to 64 slices','Drag slices onto pads with the stylus','Turn slices into a new kit, with an optional pattern that replays the loop','Fit to tempo by repitching, by slices, or by stretching into a new copy','16 choke groups, including one-way chokes for hats','64 patterns of 1 to 16 bars; swing 50 to 75%, global or per lane','Nudge, chance, repeats and pitch on each step','Live recording with overdub, count-in and adjustable timing correction','Two SoundFont instruments with chords, plus any pad played as keys','Bass, mixer, drive, crush and delay','Resample to a pad; song mode; export the mix or stems as WAV','Projects that save safely and can gather their own samples']],
+['Additions I recommend for 1.0',['<b>Pool meter:</b> memory shown in seconds, on every screen','<b>Keep used:</b> discard the parts of a loop no pad plays','<b>Catch that:</b> keeps what you played before you pressed record','<b>Bounce and swap:</b> records a group to one pad, then frees its parts','<b>Move to 86 BPM:</b> slices stay at their pitch and follow the new tempo']],
+['After 1.0',['Punch effects recorded into patterns','Reverb, tape and vinyl applied on resample','Tempo change without pitch change, processed offline','Streaming long loops, if the card test passes','SoundFont vibrato, and building instruments from your own samples','Bringing ETCH DS patterns in as editable parts']],
+['Left out',['Odd time signatures and different lengths per track','Search and favourites; folders and recent files do the job','Humanise and eight groove templates; four good ones instead','Stereo samples. The mix itself is still stereo']]].map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('play').innerHTML=[['Eight pads under your thumbs','The D-pad and X Y A B play pads 1 to 8, so kick and hat can land together. This is the main way to drum.'],['Hit higher for louder','Where the stylus lands on a pad sets the volume: the top is hard, the bottom soft. FULL turns it off.'],['Hold R to repeat','Hold R with a pad for rolls at the chosen speed, in swing. Slide up the pad to swell them.'],['Sixteen levels','Spreads one sound across all 16 pads by volume, pitch or filter, as on an MPC.'],['Hold L to try','Any stylus move made while holding L springs back when you let go, exactly as on ETCH DS.']].map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('');
+tb('ctl',['Press','Does','ETCH'],[['START','Play or stop','Yes'],['SELECT + left / right','Previous or next tab','Yes'],['SELECT + up / down','Queue another pattern','Yes'],['SELECT + B','Undo','Yes'],['SELECT + A','Record on or off','ETCH evolves here'],['Hold R','Repeat the held pad','ETCH fills here'],['Hold L with the stylus','Temporary move','Yes'],['SELECT + L / R','Previous or next bank or bar','New'],['D-pad and X Y A B','Pads 1 to 8 on PADS; move and edit elsewhere','Editing is the same'],['SELECT + START','Stop all sound','ETCH latches a fill here']]);
+tb('road',['Milestone','Contains','Finished when'],[
+['0. Prove it','A tiny test program: card speed, processor load, button feel, one SoundFont instrument','You have run it on your DSi XL and like the feel'],
+['1. It hits','Load WAVs, 16 pads, chokes, pitch, buttons','You can drum a beat live with your own kit'],
+['2. It chops','Chop screen, four banks, pool meter, saving','An 8-bar loop is on 16 pads in under a minute'],
+['3. It loops','Step and live recording, swing, undo','A 16-bar pattern with overdubs plays without a dropout'],
+['4. It plays','SoundFonts, keys, bass, mixer, effects, resampling','A Rhodes chord part, bass and chops play together without a dropout'],
+['5. It finishes','Song mode, export, factory sounds, manual','You make and release a beat made only on the console']]);
+$('dec').innerHTML=['<b>Settled:</b> DSi XL first, warm paper, SoundFonts in 1.0, the name Offcut, and starting from the DSi XL’s own SD card with TWiLight Menu++. That is the route to the full 231 seconds.','<b>First thing to confirm on the console:</b> that TWiLight Menu++ starts the app in DSi mode with all 16 MB available. The milestone 0 test program shows this on screen. In plain DS mode the total would be 47 seconds.'].map(x=>`<li>${x}</li>`).join('');
+}</script></body></html>

@@ -1,0 +1,4 @@
+build/
+/*.nds
+__pycache__/
+tools/melonds_harness/harness
